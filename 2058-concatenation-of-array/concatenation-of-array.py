@@ -1,0 +1,13 @@
+class Solution:
+    def getConcatenation(self, nums: List[int]) -> List[int]:
+        n = len(nums)
+        ans = [] * 2 * n
+        for i in range(2):
+            for num in nums:
+                ans.append(num)
+        return ans
+
+
+
+
+        
