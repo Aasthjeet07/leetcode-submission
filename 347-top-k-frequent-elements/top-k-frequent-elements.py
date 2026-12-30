@@ -1,18 +1,18 @@
 from collections import Counter
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        ans = []
-        counts = Counter(nums)
-        s = sorted(counts.items(), key=lambda x: x[1], reverse=True)
+        mpp = {}
+        for num in nums:
+            mpp[num] = mpp.get(num, 0) + 1
+        
+        freq = sorted(mpp.items(),key= lambda x:x[1],reverse=True)
 
-        print(counts)
+        res = []
 
-        for key,freq in s:
-            ans.append(key)
-            print(key)
-            if len(ans) == k:
-                break
-        return ans
+        for num, count in freq[:k]:
+            res.append(num)
+
+        return res
 
             
         
